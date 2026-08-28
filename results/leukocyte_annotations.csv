@@ -1,0 +1,6 @@
+name,cell_type,immune_compartment,marker_role
+CD3,T cells,Lymphoid,Pan-T cell marker
+CD4,CD4pos T cells,Lymphoid,Helper T cell marker
+CD8,CD8pos T cells,Lymphoid,Cytotoxic T cell marker
+CD45RO,Memory T cells,Lymphoid,Memory T cell marker
+CD68,Macrophages,Myeloid,Macrophage marker

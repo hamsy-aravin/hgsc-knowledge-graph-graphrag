@@ -1,0 +1,7 @@
+Metric,Value,Unit
+Questions executed,25.0,questions
+Successful executions,25.0,questions
+Mean runtime,10.978330319999998,seconds
+Median runtime,9.842941,seconds
+Minimum runtime,5.833967,seconds
+Maximum runtime,21.938191,seconds

@@ -1,0 +1,194 @@
+Question_ID,Question,Success,Validation_Message,Result_Rows,Runtime_Seconds,Error,Generated_Cypher
+Q1,Which genes are most positively correlated with tumour stiffness?,True,Query passed validation.,20,11.811981,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY r.pearson_r DESC
+LIMIT 20"
+Q2,Which genes are most negatively correlated with tumour stiffness?,True,Query passed validation.,20,14.188769,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY r.pearson_r ASC
+LIMIT 20"
+Q3,Which proteins are most positively correlated with the matrix index?,True,Query passed validation.,20,13.464048,,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric {name: ""matrix_index""})
+WHERE r.pearson_r IS NOT NULL
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation
+ORDER BY r.pearson_r DESC
+LIMIT 20"
+Q4,Which proteins are most negatively correlated with the matrix index?,True,Query passed validation.,20,9.842941,,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric {name: ""matrix_index""})
+WHERE r.pearson_r IS NOT NULL
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation
+ORDER BY r.pearson_r ASC
+LIMIT 20"
+Q5,Which tumour samples exhibit the highest stiffness values?,True,Query passed validation.,20,7.052217,,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+RETURN DISTINCT
+  t.sample_id AS Sample_ID,
+  m.value AS Stiffness_kPa
+ORDER BY m.value DESC
+LIMIT 20"
+Q6,Which tumour samples relapsed?,True,Query passed validation.,13,9.652381,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT t.sample_id AS Sample_ID, o.id AS ClinicalOutcome_ID"
+Q7,Which tumour samples remained relapse-free?,True,Query passed validation.,18,6.047443,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""0""
+RETURN DISTINCT t.sample_id AS Sample_ID
+ORDER BY Sample_ID"
+Q8,Which tumour samples exhibited the longest overall survival?,True,Query passed validation.,20,10.767655,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)-[:INCLUDES]->(s:Survival)
+WHERE s.os_days IS NOT NULL
+RETURN DISTINCT t.sample_id AS Sample_ID,
+       s.os_days AS Overall_Survival_Days
+ORDER BY s.os_days DESC
+LIMIT 20"
+Q9,Which tumour samples exhibited the shortest overall survival?,True,Query passed validation.,20,6.982372,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)-[:INCLUDES]->(s:Survival)
+WHERE s.os_days IS NOT NULL
+RETURN t.sample_id AS Sample_ID,
+       s.os_days AS Overall_Survival_Days
+ORDER BY s.os_days ASC
+LIMIT 20"
+Q10,How does tumour stiffness differ between relapse and relapse-free samples?,True,Query passed validation.,2,9.017226,,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement),
+      (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) IN [""0"",""1""]
+RETURN toString(o.event) AS Relapse_Status,
+       avg(m.value) AS Avg_Stiffness_kPa,
+       min(m.value) AS Min_Stiffness_kPa,
+       max(m.value) AS Max_Stiffness_kPa,
+       count(DISTINCT t.sample_id) AS Sample_Count
+ORDER BY Relapse_Status ASC"
+Q11,Which GO terms are associated with the strongest stiffness-related genes?,True,Query passed validation.,172,21.938191,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+WITH g, r
+ORDER BY abs(r.pearson_r) DESC
+LIMIT 50
+MATCH (g)-[:ANNOTATED_WITH]->(go:GOTerm)
+RETURN DISTINCT
+  go.name AS GOTerm,
+  count(DISTINCT g) AS Num_Genes
+ORDER BY Num_Genes DESC, GOTerm ASC"
+Q12,Which extracellular matrix genes correlate most strongly with tumour stiffness?,True,Query passed validation.,20,13.841546,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE g.is_ecm = true AND r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY abs(r.pearson_r) DESC
+LIMIT 20"
+Q13,Which matrisome divisions and categories are most represented amongst stiffness-associated genes?,True,Query passed validation.,7,9.175293,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+WITH g.matrisome_division AS Matrisome_Division,
+     g.matrisome_category AS Matrisome_Category,
+     count(DISTINCT g) AS Gene_Count
+WHERE Matrisome_Division IS NOT NULL OR Matrisome_Category IS NOT NULL
+RETURN Matrisome_Division,
+       Matrisome_Category,
+       Gene_Count
+ORDER BY Gene_Count DESC"
+Q14,Which ECM proteins correlate most strongly with the matrix index?,True,Query passed validation.,20,10.820737,,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric)
+WHERE m.name = ""matrix_index""
+  AND p.is_ecm = true
+  AND r.pearson_r IS NOT NULL
+WITH p, r, abs(r.pearson_r) AS abs_corr
+ORDER BY abs_corr DESC
+LIMIT 20
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation"
+Q15,Which stiffness-associated genes belong to the Core Matrisome?,True,Query passed validation.,33,19.685916,,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric)
+WHERE m.name = ""sqrt_stiffness_kpa""
+  AND g.matrisome_division = ""Core matrisome""
+  AND r.pearson_r IS NOT NULL
+RETURN DISTINCT
+  g.name AS Gene,
+  g.hgnc_symbol AS HGNC_Symbol,
+  g.matrisome_division AS Matrisome_Division,
+  g.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation,
+  r.p_value AS P_Value
+ORDER BY abs(r.pearson_r) DESC, g.name ASC"
+Q16,Which drugs were administered to relapse patients?,True,Query passed validation.,3,6.723162,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[:RECEIVED_DRUG]->(d:Drug)
+RETURN DISTINCT d.name AS Drug"
+Q17,Which drugs were administered to relapse-free patients?,True,Query passed validation.,2,7.128288,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""0""
+MATCH (t)-[:RECEIVED_DRUG]->(d:Drug)
+RETURN DISTINCT d.name AS Drug_Name
+ORDER BY Drug_Name ASC"
+Q18,Which treatment statuses occur in relapse samples?,True,Query passed validation.,2,5.833967,,"MATCH (t:TumourSample)-[:HAS_TREATMENT_STATUS]->(s:TreatmentStatus)
+MATCH (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT s.name AS Treatment_Status"
+Q19,How many neoadjuvant chemotherapy cycles were received by relapsed patients?,True,Query passed validation.,4,9.56399,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT t.nact_cycles AS Neoadjuvant_Chemo_Cycles, count(DISTINCT t) AS Relapsed_Patient_Count
+ORDER BY Neoadjuvant_Chemo_Cycles ASC"
+Q20,Do tumour samples associated with different drug regimens exhibit differences in tumour stiffness?,True,Query passed validation.,3,11.967356,,"MATCH (t:TumourSample)-[:RECEIVED_DRUG]->(d:Drug),
+      (t)-[:HAS_STIFFNESS_MEASUREMENT]->(ts:TissueStiffnessMeasurement),
+      (ts)-[:MEASURES]->(m:Metric {name: ""stiffness_kpa""})
+RETURN d.name AS Drug,
+       count(DISTINCT t) AS TumourSample_Count,
+       avg(ts.value) AS Avg_Stiffness_kPa,
+       min(ts.value) AS Min_Stiffness_kPa,
+       max(ts.value) AS Max_Stiffness_kPa
+ORDER BY Avg_Stiffness_kPa DESC"
+Q21,Which cytokines are most abundant in relapse tumours?,True,Query passed validation.,20,8.446248,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[r:HAS_CYTOKINE]->(c:Cytokine)
+RETURN c.name AS Cytokine,
+       avg(r.abundance) AS Avg_Abundance
+ORDER BY Avg_Abundance DESC
+LIMIT 20"
+Q22,Which leukocyte markers are most abundant in relapse tumours?,True,Query passed validation.,5,9.847368,,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[hl:HAS_LEUKOCYTE]->(l:LeukocyteMarker)
+RETURN l.name AS Leukocyte_Marker,
+       l.cell_type AS Cell_Type,
+       l.immune_compartment AS Immune_Compartment,
+       l.marker_role AS Marker_Role,
+       avg(hl.abundance) AS Avg_Abundance
+ORDER BY Avg_Abundance DESC
+LIMIT 20"
+Q23,Which cytokines are most abundant in high-stiffness tumours?,True,Query passed validation.,20,9.842893,,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+WHERE m.value > 5
+MATCH (t)-[r:HAS_CYTOKINE]->(c:Cytokine)
+RETURN c.name AS Cytokine,
+       avg(r.abundance) AS Avg_Abundance,
+       count(DISTINCT t.sample_id) AS Tumour_Count
+ORDER BY Avg_Abundance DESC
+LIMIT 20"
+Q24,Which leukocyte markers are most abundant in high-stiffness tumours?,True,Query passed validation.,4,13.060119,,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+WHERE m.value > 5
+MATCH (t)-[hl:HAS_LEUKOCYTE]->(l:LeukocyteMarker)
+WITH l, avg(hl.abundance) AS avg_abundance
+RETURN l.name AS Leukocyte_Marker,
+       l.cell_type AS Cell_Type,
+       l.immune_compartment AS Immune_Compartment,
+       l.marker_role AS Marker_Role,
+       avg_abundance AS Avg_Abundance_High_Stiffness
+ORDER BY avg_abundance DESC
+LIMIT 20"
+Q25,"Which tumour samples simultaneously exhibit high stiffness, relapse and elevated cytokine abundance?",True,Query passed validation.,116,17.756151,,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement),
+      (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome),
+      (t)-[hc:HAS_CYTOKINE]->(c:Cytokine)
+WHERE m.value > 5
+  AND toString(o.event) = ""1""
+RETURN DISTINCT
+  t.sample_id AS Sample_ID,
+  m.value AS Stiffness_kPa,
+  c.name AS Cytokine,
+  hc.abundance AS Cytokine_Abundance
+ORDER BY t.sample_id ASC, Cytokine_Abundance DESC"

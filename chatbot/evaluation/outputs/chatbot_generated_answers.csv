@@ -1,0 +1,901 @@
+Question_ID,Question,Generated_Cypher,Answer,Success,Error
+Q1,Which genes are most positively correlated with tumour stiffness?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY r.pearson_r DESC
+LIMIT 20","Direct answer
+
+The 20 genes with the highest positive Pearson correlation coefficients with the square-root-transformed tumour stiffness (sqrt_stiffness_kpa) in the returned data were:
+
+- SLC39A4 (r = 0.8887, nominal p = 2.46 × 10⁻¹¹)  
+- GRM4 (r = 0.8815, nominal p = 5.86 × 10⁻¹¹)  
+- PPEF1 (r = 0.8648, nominal p = 3.52 × 10⁻¹⁰)  
+- MFSD3 (r = 0.8648, nominal p = 3.53 × 10⁻¹⁰)  
+- SLC35D3 (r = 0.8642, nominal p = 3.77 × 10⁻¹⁰)  
+- CLEC18B (r = 0.8500, nominal p = 1.44 × 10⁻⁹)  
+- MMP11 (r = 0.8483, nominal p = 1.68 × 10⁻⁹)  
+- PAX2 (r = 0.8471, nominal p = 1.86 × 10⁻⁹)  
+- LINC00511 (r = 0.8202, nominal p = 1.63 × 10⁻⁸)  
+- CD164L2 (r = 0.8189, nominal p = 1.80 × 10⁻⁸)  
+- RHPN1 (r = 0.8156, nominal p = 2.28 × 10⁻⁸)  
+- SPINT1 (r = 0.8089, nominal p = 3.65 × 10⁻⁸)  
+- COL10A1 (r = 0.8073, nominal p = 4.07 × 10⁻⁸)  
+- APBA2 (r = 0.8061, nominal p = 4.43 × 10⁻⁸)  
+- HOPX (r = 0.8032, nominal p = 5.38 × 10⁻⁸)  
+- CYB561 (r = 0.8031, nominal p = 5.40 × 10⁻⁸)  
+- FAM181A (r = 0.8031, nominal p = 5.42 × 10⁻⁸)  
+- LINC00176 (r = 0.8004, nominal p = 6.49 × 10⁻⁸)  
+- TENM4 (r = 0.7981, nominal p = 7.53 × 10⁻⁸)  
+- ZNF663P (r = 0.7949, nominal p = 9.26 × 10⁻⁸)
+
+Among these, SLC39A4 showed the strongest positive correlation with sqrt_stiffness_kpa in the returned results.
+
+Interpretation
+
+The descriptive results suggest that higher expression of these 20 genes was associated with higher values of the square-root-transformed tumour stiffness metric in this dataset. All reported Pearson correlation coefficients were high (approximately 0.79–0.89), indicating strong positive linear associations at the gene level with the matrix-related metric stored as sqrt_stiffness_kpa.
+
+The very small nominal p-values (ranging from ~10⁻¹¹ to ~10⁻⁷) indicate that, for each individual gene–metric pair, the observed correlations would be unlikely under a null hypothesis of no correlation, assuming the underlying statistical model used to compute the p-values was appropriate. However, these p-values are nominal and not reported as adjusted for multiple testing.
+
+These findings are purely correlative: the graph results indicate associations between gene expression and the square-root-transformed stiffness metric, rather than direct associations with raw stiffness in kPa. No causal direction, underlying mechanism, or functional role can be inferred from these correlations alone based on the returned data.
+
+Limitations
+
+- The metric used is sqrt_stiffness_kpa (a square-root-transformed tumour stiffness measure), not raw stiffness in kPa; correlations therefore refer specifically to this transformed metric.
+- The query returned only the top 20 positively correlated genes; other genes may also be positively or negatively correlated but are not shown here.
+- Sample size, number of genes tested overall, and any filtering criteria are not provided, so the robustness of the correlation estimates and p-values cannot be fully assessed.
+- The p-values are nominal and there is no information on multiple-testing correction; given that many genes are typically tested in such analyses, adjusted p-values would be needed before drawing firm statistical conclusions.
+- No information is provided on effect sizes in other metrics (e.g. regression slopes), confidence intervals, or potential confounders, so the strength and reliability of these associations beyond the reported Pearson r cannot be further evaluated.
+- The results do not include any pathway, functional, or mechanistic annotations; any such interpretations would go beyond the returned graph data and cannot be made here.",True,
+Q2,Which genes are most negatively correlated with tumour stiffness?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY r.pearson_r ASC
+LIMIT 20","Direct answer
+
+The 20 genes most negatively associated with square-root-transformed tumour stiffness (sqrt_stiffness_kpa) in the returned data were:
+
+- RUNDC3B (Pearson r = -0.8829, nominal p = 4.99×10⁻¹¹)  
+- CICP18 (r = -0.8501, p = 1.43×10⁻⁹)  
+- VPS13A (r = -0.8490, p = 1.58×10⁻⁹)  
+- ZNF236 (r = -0.8463, p = 2.00×10⁻⁹)  
+- GOLGA8R (r = -0.8352, p = 5.10×10⁻⁹)  
+- SCN3A (r = -0.8279, p = 9.13×10⁻⁹)  
+- SLC3A1 (r = -0.8268, p = 9.90×10⁻⁹)  
+- RNF38 (r = -0.8246, p = 1.18×10⁻⁸)  
+- KMT2C (r = -0.8236, p = 1.27×10⁻⁸)  
+- SLCO1C1 (r = -0.8224, p = 1.38×10⁻⁸)  
+- SLC24A4 (r = -0.8215, p = 1.48×10⁻⁸)  
+- TRAK2 (r = -0.8185, p = 1.85×10⁻⁸)  
+- SBF2 (r = -0.8180, p = 1.91×10⁻⁸)  
+- PTPRQ (r = -0.8175, p = 1.99×10⁻⁸)  
+- ZFYVE20 (r = -0.8163, p = 2.17×10⁻⁸)  
+- FAM13B (r = -0.8155, p = 2.29×10⁻⁸)  
+- ZZEF1 (r = -0.8144, p = 2.48×10⁻⁸)  
+- THRB (r = -0.8144, p = 2.48×10⁻⁸)  
+- ABCB1 (r = -0.8081, p = 3.87×10⁻⁸)  
+- EFCAB14 (r = -0.8059, p = 4.47×10⁻⁸)  
+
+All correlations are with the matrix metric “sqrt_stiffness_kpa”, not directly with raw stiffness in kPa.
+
+Interpretation
+
+Within this dataset, higher values of sqrt_stiffness_kpa were associated with lower expression (or lower values of the measured gene feature) for all 20 listed genes, as indicated by the negative Pearson correlation coefficients (from -0.88 to -0.81). Conversely, lower tumour stiffness (on the square-root scale) was associated with higher values for these genes.
+
+Among the genes returned, RUNDC3B showed the strongest negative association with sqrt_stiffness_kpa (r ≈ -0.88), followed by CICP18, VPS13A and ZNF236 (all |r| ≥ 0.84). The remaining genes, including GOLGA8R, SCN3A, SLC3A1, RNF38, KMT2C, SLCO1C1, SLC24A4, TRAK2, SBF2, PTPRQ, ZFYVE20, FAM13B, ZZEF1, THRB, ABCB1 and EFCAB14, also showed relatively strong negative correlations (r approximately between -0.83 and -0.81).
+
+The nominal p-values reported are very small (on the order of 10⁻⁸ to 10⁻¹¹), which, at the gene level, suggests strong evidence for negative linear associations between these genes and the sqrt-transformed stiffness within this specific dataset. However, these p-values are nominal and do not reflect any multiple-testing adjustment.
+
+These findings are descriptive: they characterise how variation in sqrt_stiffness_kpa covaries with gene-level measurements in the underlying samples. They do not imply that any of these genes determine tumour stiffness, nor that stiffness determines gene levels.
+
+Limitations
+
+- The correlations are with the square-root-transformed stiffness metric (sqrt_stiffness_kpa) rather than with raw tumour stiffness in kPa; the strength and form of associations with untransformed stiffness are not provided.
+- The query returns only the 20 most negative correlations; it does not show the full distribution of correlations, nor how specific these associations are compared to other genes.
+- Sample size, measurement platform and data quality are not reported, so the robustness of the estimates cannot be fully assessed.
+- P-values are nominal and unadjusted for multiple testing. Given that many genes are likely tested in the full dataset, formal significance would require appropriate multiple-testing correction, which is not shown here.
+- The analysis is correlational. No causal direction or mechanistic interpretation can be inferred from these graph results alone.
+- The absence of other genes from this list does not mean they are uncorrelated with stiffness; they may simply have weaker or less negative correlations than the 20 returned.",True,
+Q3,Which proteins are most positively correlated with the matrix index?,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric {name: ""matrix_index""})
+WHERE r.pearson_r IS NOT NULL
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation
+ORDER BY r.pearson_r DESC
+LIMIT 20","Direct answer
+
+The 20 proteins with the strongest positive Pearson correlation coefficients with the matrix index in the returned data (ordered from highest to lowest correlation) were:
+
+- SERPINH1 (Serpin H1) – ECM Regulators, Matrisome-associated; correlation 0.8851  
+- PRDX1 (Peroxiredoxin-1) – Non-ECM; correlation 0.8746  
+- SFXN3 (Sideroflexin-3) – Non-ECM; correlation 0.8570  
+- VCAN (Versican core protein) – Proteoglycans, Core matrisome; correlation 0.8513  
+- ATP6V1B1 (V-type proton ATPase subunit B, kidney isoform) – Non-ECM; correlation 0.8465  
+- ACTR1A (Alpha-centractin) – Non-ECM; correlation 0.8435  
+- TAGLN2 (Transgelin-2) – Non-ECM; correlation 0.8391  
+- PDIA6 (Protein disulfide-isomerase A6) – Non-ECM; correlation 0.8388  
+- SSR4 (Translocon-associated protein subunit delta) – Non-ECM; correlation 0.8387  
+- DYNLRB2 (Dynein light chain roadblock-type 2) – Non-ECM; correlation 0.8373  
+- ATP6V1A (V-type proton ATPase catalytic subunit A) – Non-ECM; correlation 0.8355  
+- CLTC (Clathrin heavy chain 1) – Non-ECM; correlation 0.8336  
+- TUBB4A (Tubulin beta-4A chain) – Non-ECM; correlation 0.8334  
+- FKBP9 (Peptidyl-prolyl cis-trans isomerase FKBP9) – Non-ECM; correlation 0.8308  
+- TUBB8 (Tubulin beta-8 chain) – Non-ECM; correlation 0.8287  
+- HSPA2 (Heat shock-related 70 kDa protein 2) – Non-ECM; correlation 0.8273  
+- PGK2 (Phosphoglycerate kinase 2) – Non-ECM; correlation 0.8268  
+- TMOD3 (Tropomodulin-3) – Non-ECM; correlation 0.8238  
+- DNAJB11 (DnaJ homolog subfamily B member 11) – Non-ECM; correlation 0.8219  
+- PICALM (Phosphatidylinositol-binding clathrin assembly protein) – Non-ECM; correlation 0.8204  
+
+Among these, SERPINH1 (matrisome-associated ECM regulator) showed the highest returned correlation with the matrix index, followed by PRDX1 and SFXN3. VCAN was the only core matrisome proteoglycan in this top set.
+
+Interpretation
+
+These descriptive results suggest that increasing matrix index values were associated with higher abundance (or measurement levels) of SERPINH1, PRDX1, SFXN3 and VCAN, as well as a larger set of non-ECM proteins. All reported Pearson correlation coefficients were high and positive (≥ 0.82), indicating strong linear associations within the underlying dataset as represented in the graph.
+
+Within the matrisome-related categories, the top positively correlated proteins included:
+- SERPINH1, annotated as an ECM Regulator and Matrisome-associated.
+- VCAN, annotated as a Proteoglycan within the Core matrisome.
+
+The remaining proteins in this top 20 set were annotated as Non-ECM. The presence of both matrisome-associated and non-ECM proteins among the most positively correlated features indicates that the matrix index, as encoded in the graph, was associated not only with selected ECM components (e.g. SERPINH1, VCAN) but also with a broader group of intracellular or non-ECM proteins.
+
+These findings are purely correlational: they indicate co-variation between protein measurements and the matrix index metric but do not imply directionality or causation.
+
+Limitations
+
+- No p-values, confidence intervals, sample sizes, or multiple-testing corrections were returned, so statistical significance and robustness of these correlations cannot be assessed from the available data. Any interpretation remains descriptive.
+- The query was restricted to the 20 proteins with the highest positive correlation coefficients, so proteins with weaker positive or any negative correlations were not examined here.
+- The matrix index itself is treated as a single metric node; details on how it was computed, its scale, or its relationship to raw tumour stiffness are not provided, so the biological meaning of a change in its value cannot be further interpreted from these results alone.
+- Correlations were calculated with the matrix index rather than directly with raw tumour stiffness; the results should not be interpreted as direct correlations with tumour stiffness in kPa.
+- Absence of other matrisome proteins from the top 20 does not imply lack of association; such proteins may have weaker correlations or may not be represented in the graph or this particular subset.",True,
+Q4,Which proteins are most negatively correlated with the matrix index?,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric {name: ""matrix_index""})
+WHERE r.pearson_r IS NOT NULL
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation
+ORDER BY r.pearson_r ASC
+LIMIT 20","Direct answer
+
+The 20 proteins with the most negative returned Pearson correlations with the matrix index (i.e. strongest negative correlations) ranged from r = -0.653 to r = -0.568. The three most negatively correlated proteins were:
+
+- LAMC1 (Laminin subunit gamma-1; ECM Glycoproteins, Core matrisome), r = -0.6529  
+- ITGA7 (Integrin alpha-7; Non-ECM), r = -0.6482  
+- COL6A3 (Collagen alpha-3(VI) chain; Collagens, Core matrisome), r = -0.6464  
+
+Other core matrisome proteins within this top 20 included:
+
+- ABI3BP (ECM Glycoproteins), r = -0.6326  
+- COL6A2 (Collagen alpha-2(VI) chain; Collagens), r = -0.6119  
+- MMRN2 (ECM Glycoproteins), r = -0.6108  
+- TNXB (Tenascin-X; ECM Glycoproteins), r = -0.6044  
+- NID2 (Nidogen-2; ECM Glycoproteins), r = -0.6029  
+- OGN (Mimecan; Proteoglycans), r = -0.5955  
+- ASPN (Asporin; Proteoglycans), r = -0.5696  
+
+The remaining proteins in the top 20 were annotated as Non-ECM: ITGA7, MAOA, RPL7L1, ACSL1, PDHA2, CD36, ADH1C, AOC3, RIF1, SDPR, and ITGB5, with correlations between -0.6482 and -0.5680.
+
+Interpretation
+
+Within the returned data, higher values of the matrix index were associated with lower abundance (or lower levels, depending on how protein measurements were defined in the graph) of these 20 proteins, as indicated by negative Pearson correlation coefficients.
+
+Among these, LAMC1, COL6A3, COL6A2, ABI3BP, MMRN2, TNXB, NID2, OGN and ASPN are annotated as part of the core matrisome (Collagens, ECM Glycoproteins, or Proteoglycans). The descriptive results suggest that, in this dataset, samples with higher matrix index tended to have lower returned levels of several core matrisome components, as well as lower levels of certain Non-ECM proteins such as ITGA7, MAOA, CD36 and ITGB5.
+
+However, these are purely correlational findings with the matrix index metric, as defined in the knowledge graph, and do not imply directionality or mechanism.
+
+Limitations
+
+- The query returned Pearson correlation coefficients only; no sample size, nominal p-values, or multiple-testing-adjusted p-values were provided. Statistical significance therefore cannot be assessed, and multiple-testing correction would be required in a broader proteome-wide context.
+- The matrix index is a specific derived metric; these correlations should not be interpreted as direct correlations with raw tumour stiffness in kPa unless explicitly stated elsewhere in the graph.
+- Only the top 20 most negative correlations were retrieved. Other proteins may also show negative or positive correlations with the matrix index but are not represented here.
+- The absence of proteins from this list does not imply lack of correlation; it may reflect weaker correlations or missing data in the graph.
+- No information on effect sizes beyond Pearson r, nor on potential confounders or subgroup structures (e.g. tumour heterogeneity), is included, so these results should be interpreted as descriptive associations within the available dataset.",True,
+Q5,Which tumour samples exhibit the highest stiffness values?,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+RETURN DISTINCT
+  t.sample_id AS Sample_ID,
+  m.value AS Stiffness_kPa
+ORDER BY m.value DESC
+LIMIT 20","Direct answer
+
+The tumour sample with the highest returned stiffness was G138 (61.90 kPa), followed by G82 (33.13 kPa), G17 (19.13 kPa), G124 (15.90 kPa), and G75 (10.97 kPa). The remaining samples in the top 20 ranged from 4.33 kPa (G85) down to 1.28 kPa (G93).
+
+Interpretation
+
+The descriptive results indicate substantial variability in the returned tumour stiffness measurements. G138 had a markedly higher stiffness (61.90 kPa) than all other listed samples, with the next highest (G82) approximately half that value (33.13 kPa). There appears to be a steep drop from the top 5 samples (≥10.97 kPa) to the remainder, which mostly fall between approximately 1 and 4.5 kPa. Within the constraints of the available data, these results suggest that G138, G82, G17, G124, and G75 were associated with the highest measured tissue stiffness among the tumour samples retrieved by this query.
+
+Limitations
+
+Only the top 20 samples by stiffness were returned, so relative positioning of these samples within the full cohort cannot be fully assessed. The query does not report the total number of tumour samples in the dataset, the distribution of stiffness values overall, or any measurement uncertainty (e.g. variability, confidence intervals, or replicate measurements). No statistical analysis, transformation (e.g. square-root) or matrix index values were provided, so any assessment is purely descriptive. Biological, clinical, or technical factors underpinning the observed differences in stiffness cannot be inferred from these results alone.",True,
+Q6,Which tumour samples relapsed?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT t.sample_id AS Sample_ID, o.id AS ClinicalOutcome_ID","Direct answer
+
+According to the returned Neo4j results, the tumour samples associated with a relapse event (o.event = ""1"") were:
+
+- G11  
+- G15  
+- G17  
+- G29  
+- G30  
+- G33  
+- G54  
+- G57  
+- G75  
+- G93  
+- G124  
+- G136  
+- G138  
+
+Each of these tumour samples was linked to a corresponding `ClinicalOutcome` node (e.g. G29 → G29_outcome) where `event` was recorded as ""1"".
+
+Interpretation
+
+Within the constraints of this query, tumour samples G11, G15, G17, G29, G30, G33, G54, G57, G75, G93, G124, G136 and G138 were classified in the database as having experienced the clinical event coded as ""1"". The query was explicitly restricted to `ClinicalOutcome` nodes with `toString(o.event) = ""1""`, and the results list the distinct tumour samples connected to such outcomes.
+
+The descriptive results therefore suggest that, in this dataset, these 13 samples are the subset annotated with this specific clinical outcome code, which is interpreted here as relapse according to the biological question.
+
+Limitations
+
+- The mapping of `o.event = ""1""` to “relapse” is assumed from the biological question; the query results alone do not define what the value ""1"" represents.
+- No information is provided on the timing of relapse, duration of follow-up, or other outcome categories (e.g. non-relapse, death, censoring), so the broader clinical context cannot be assessed.
+- The sample set is relatively small (13 samples), and no information is given on how many total tumour samples exist in the graph; therefore, the proportion of tumours that relapsed cannot be determined.
+- The query and results do not include any covariates (e.g. treatment, stage, molecular features), so no associations between relapse and other characteristics can be evaluated from this output.",True,
+Q7,Which tumour samples remained relapse-free?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""0""
+RETURN DISTINCT t.sample_id AS Sample_ID
+ORDER BY Sample_ID","Direct answer
+
+According to the returned Neo4j results, the tumour samples that remained relapse-free (ClinicalOutcome event = ""0"") were:
+
+G8, G10, G42, G43, G58, G67, G69, G72, G76, G77, G81, G82, G85, G88, G92, G94, G102, G144.
+
+Interpretation
+
+Within the constraints of the query (event coded as ""0""), these 18 tumour samples were associated with a relapse-free clinical outcome in the graph. The descriptive results indicate that, for these specific samples, a relapse event was not recorded in the linked ClinicalOutcome node under the coding used in this database.
+
+Limitations
+
+- The interpretation of event = ""0"" as “relapse-free” is taken directly from the query specification; the biological or clinical meaning of this code is not otherwise documented in the returned results.
+- No information on follow-up time, censoring, or other outcome details (e.g. overall survival, progression-free survival) is provided, so the durability of the relapse-free status cannot be assessed.
+- The query returns only sample identifiers; it does not provide clinical covariates (such as stage, treatment, or patient characteristics) or molecular measurements for these samples, so no further comparisons or explanations can be made.
+- The results do not state whether other samples experienced relapse or whether some samples have missing outcome data; therefore, no conclusions can be drawn about overall relapse rates or cohort composition.",True,
+Q8,Which tumour samples exhibited the longest overall survival?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)-[:INCLUDES]->(s:Survival)
+WHERE s.os_days IS NOT NULL
+RETURN DISTINCT t.sample_id AS Sample_ID,
+       s.os_days AS Overall_Survival_Days
+ORDER BY s.os_days DESC
+LIMIT 20","Direct answer
+
+The query returned the 20 tumour samples with the greatest overall survival (OS) times (in days), ordered from longest to shortest:
+
+- G10: 2289 days  
+- G8: 2085 days  
+- G17: 1998 days  
+- G29: 1954 days  
+- G42: 1567 days  
+- G77: 1555 days  
+- G69: 1429 days  
+- G81: 1429 days  
+- G72: 1394 days  
+- G82: 1361 days  
+- G92: 1361 days  
+- G102: 1270 days  
+- G88: 1158 days  
+- G57: 1138 days  
+- G54: 1112 days  
+- G58: 1082 days  
+- G144: 832 days  
+- G136: 829 days  
+- G138: 825 days  
+- G30: 815 days  
+
+Among these, sample G10 exhibited the longest overall survival (2289 days).
+
+Interpretation
+
+These results indicate that, within the graph data available, samples G10, G8, G17 and G29 had the highest returned overall survival durations, all exceeding approximately 1900 days, while the remaining listed samples had shorter OS between about 800 and 1600 days. The ordering reflects a descriptive ranking of tumour samples by recorded overall survival time, without any further stratification (for example by treatment or molecular features) in this query.
+
+The presence of identical OS values for some samples (e.g. G69 and G81 both at 1429 days; G82 and G92 both at 1361 days) suggests that multiple patients can share the same recorded survival duration.
+
+Limitations
+
+- The query was restricted to the 20 samples with the longest OS and does not describe the full cohort or the distribution of survival times across all tumour samples.
+- Only samples with non-null os_days were included; samples with missing survival data were not evaluated and may have had long survival times that are not reflected here.
+- No statistical analysis or censoring information was returned, so it is not possible to distinguish between complete events and censored observations or to assess survival probabilities.
+- No clinical covariates (e.g. age, treatment, stage) or molecular features were included, so the data cannot be used to infer reasons for the observed differences in OS.
+- The results are purely descriptive; no statistical significance or comparative conclusions can be drawn from this output alone.",True,
+Q9,Which tumour samples exhibited the shortest overall survival?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)-[:INCLUDES]->(s:Survival)
+WHERE s.os_days IS NOT NULL
+RETURN t.sample_id AS Sample_ID,
+       s.os_days AS Overall_Survival_Days
+ORDER BY s.os_days ASC
+LIMIT 20","Direct answer
+
+Based on the returned data, the tumour sample with the shortest overall survival was:
+
+- Sample G124, with an overall survival of 3.0 days.
+
+Among the 20 samples with the lowest overall survival times in the graph, the next shortest survival was:
+
+- Sample G75, with an overall survival of 382.0 days.
+
+Interpretation
+
+The query identified tumour samples ordered by overall survival time (in days) and returned the 20 with the lowest values. Within this subset, G124 had a markedly shorter recorded overall survival (3.0 days) than any other returned sample, as the second shortest (G75) had 382.0 days.
+
+The descriptive results therefore suggest that, among tumour samples with non-missing overall survival data in this knowledge graph, G124 was associated with the poorest recorded overall survival, at least within the 20 shortest-surviving cases retrieved by the query.
+
+Limitations
+
+- The query was limited to the 20 samples with the lowest overall survival times; it does not confirm that these are the 20 shortest-surviving samples in the entire underlying cohort unless the database contains no additional samples or the query context guarantees completeness.
+- No information is provided on the total number of tumour samples, censoring status, cause of death, or other clinical variables (e.g. treatment, stage), so reasons for the very short survival of G124 cannot be assessed.
+- The data do not include measures of statistical uncertainty (e.g. confidence intervals), and survival times are only described, not tested statistically.
+- The results only include samples with non-null overall survival; samples with missing survival data are not represented and could affect the overall distribution of survival in the cohort.",True,
+Q10,How does tumour stiffness differ between relapse and relapse-free samples?,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement),
+      (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) IN [""0"",""1""]
+RETURN toString(o.event) AS Relapse_Status,
+       avg(m.value) AS Avg_Stiffness_kPa,
+       min(m.value) AS Min_Stiffness_kPa,
+       max(m.value) AS Max_Stiffness_kPa,
+       count(DISTINCT t.sample_id) AS Sample_Count
+ORDER BY Relapse_Status ASC","Direct answer
+
+Relapse samples (Relapse_Status = 1) had a higher returned mean tumour stiffness (average 9.74 kPa, range 0.94–61.90 kPa, 13 samples) than relapse-free samples (Relapse_Status = 0), which had a lower returned mean stiffness (average 3.25 kPa, range 0.40–33.13 kPa, 18 samples).
+
+Interpretation
+
+Across the tumours for which both stiffness measurements and clinical outcome were available, the descriptive results suggest that samples from patients who experienced a relapse were associated with higher average stiffness values than those from patients who remained relapse-free.
+
+The minimum stiffness values were slightly higher in the relapse group (0.94 kPa vs 0.40 kPa), and the maximum stiffness values in the relapse group extended to a higher level (61.90 kPa vs 33.13 kPa). This indicates a wider and overall higher reported stiffness range among relapse samples in this dataset.
+
+These observations are purely descriptive. They indicate that, within the returned data, relapse status was associated with differences in the distribution of measured tumour stiffness, with relapse samples showing a higher returned mean and upper range of stiffness.
+
+Limitations
+
+- No statistical test results or p-values were returned, so it is not possible to assess from these data whether the observed differences are statistically significant.
+- The sample sizes are modest and unequal (18 relapse-free vs 13 relapse samples), which may affect the stability of the mean and range estimates.
+- The analysis is based on average, minimum and maximum stiffness per group only; no information on variance, distribution shape, or potential outliers within each group was provided.
+- Only samples with both a stiffness measurement and a binary relapse outcome coded as “0” or “1” were included; results may not generalise to other samples not represented in the query output.",True,
+Q11,Which GO terms are associated with the strongest stiffness-related genes?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+WITH g, r
+ORDER BY abs(r.pearson_r) DESC
+LIMIT 50
+MATCH (g)-[:ANNOTATED_WITH]->(go:GOTerm)
+RETURN DISTINCT
+  go.name AS GOTerm,
+  count(DISTINCT g) AS Num_Genes
+ORDER BY Num_Genes DESC, GOTerm ASC","Direct answer
+
+Among the 50 genes with the strongest absolute Pearson correlations with square-root-transformed tumour stiffness (“sqrt_stiffness_kpa”), the most frequently returned GO Cellular Component (GOCC) annotations were:
+
+- GOCC_PLASMA_MEMBRANE_REGION (9 genes)
+- GOCC_GOLGI_APPARATUS (8 genes)
+- GOCC_NEURON_PROJECTION (8 genes)
+- GOCC_SYNAPSE (7 genes)
+- GOCC_ENDOSOME (6 genes)
+- GOCC_APICAL_PART_OF_CELL (5 genes)
+- GOCC_APICAL_PLASMA_MEMBRANE (5 genes)
+- GOCC_ORGANELLE_SUBCOMPARTMENT (5 genes)
+- GOCC_VESICLE_MEMBRANE (5 genes)
+
+Many additional GOCC terms occurred for 2 or 1 of these genes, spanning membrane-associated compartments, cytoskeletal regions, chromatin-associated structures, secretory and endocytic organelles, mitochondrial and nuclear-associated complexes, and various specialised neuronal and junctional structures.
+
+Interpretation
+
+The descriptive results suggest that, within the 50 genes most strongly correlated in either direction with the square-root-transformed tumour stiffness metric, GO terms related to specific membrane regions and intracellular trafficking compartments were most commonly annotated.
+
+The most frequently observed term, GOCC_PLASMA_MEMBRANE_REGION (9 genes), indicates that a notable subset of stiffness‑associated genes was annotated to localised regions of the plasma membrane. In addition, multiple genes were annotated to:
+
+- GOCC_GOLGI_APPARATUS and its subcompartments (e.g. GOCC_GOLGI_APPARATUS_SUBCOMPARTMENT, GOCC_GOLGI_CISTERNA, GOCC_GOLGI_STACK, GOCC_GOLGI_MEMBRANE, GOCC_CIS_GOLGI_NETWORK), and to vesicle‑related terms (e.g. GOCC_VESICLE_MEMBRANE, GOCC_SECRETORY_VESICLE, GOCC_TRANSPORT_VESICLE, GOCC_ENDOSOME, GOCC_EARLY_ENDOSOME, GOCC_RECYCLING_ENDOSOME). This pattern suggests that, among these top stiffness‑correlated genes, several were associated with organelles involved in secretion, endocytosis, and intracellular transport.
+
+- GOCC_APICAL_PART_OF_CELL and GOCC_APICAL_PLASMA_MEMBRANE (each 5 genes), as well as related polarity/junction terms (e.g. GOCC_BASAL_PART_OF_CELL, GOCC_BASOLATERAL_PLASMA_MEMBRANE, GOCC_CELL_LEADING_EDGE, GOCC_SITE_OF_POLARIZED_GROWTH, GOCC_CELL_SUBSTRATE_JUNCTION, GOCC_ADHERENS_JUNCTION, GOCC_ANCHORING_JUNCTION). This indicates that some of the most stiffness‑associated genes were annotated to subcellular regions linked to cell polarity and cell–cell or cell–substrate interfaces.
+
+In addition, several of the most recurrent annotations were to neuronal and synaptic structures:
+
+- GOCC_NEURON_PROJECTION (8 genes), GOCC_SYNAPSE (7 genes), GOCC_PRESYNAPSE and GOCC_POSTSYNAPSE (multiple genes), and more specific synaptic terms (e.g. GOCC_GLUTAMATERGIC_SYNAPSE, GOCC_NEUROMUSCULAR_JUNCTION, GOCC_SCHAFFER_COLLATERAL_CA1_SYNAPSE, GOCC_NEURONAL_DENSE_CORE_VESICLE, GOCC_SYNAPTIC_MEMBRANE, GOCC_SYNAPTIC_VESICLE_MEMBRANE). This suggests that several of the top stiffness‑correlated genes carried annotations typically associated with neuronal projections and synaptic compartments.
+
+Other recurring terms with multiple genes included GOCC_MEMBRANE_PROTEIN_COMPLEX, GOCC_PLASMA_MEMBRANE_PROTEIN_COMPLEX, GOCC_TRANSPORTER_COMPLEX, GOCC_MONOATOMIC_ION_CHANNEL_COMPLEX, and various receptor or channel complexes (e.g. GOCC_RECEPTOR_COMPLEX, GOCC_PLASMA_MEMBRANE_SIGNALING_RECEPTOR_COMPLEX, GOCC_CATION_CHANNEL_COMPLEX, GOCC_SODIUM_CHANNEL_COMPLEX, GOCC_VOLTAGE_GATED_SODIUM_CHANNEL_COMPLEX, GOCC_NEUROTRANSMITTER_RECEPTOR_COMPLEX, GOCC_AMPA_GLUTAMATE_RECEPTOR_COMPLEX). This pattern points to several stiffness‑correlated genes being annotated to protein complexes embedded in membranes, including ion channels and receptor assemblies.
+
+A further group of annotations involved cytoskeletal and chromatin‑related structures, found in smaller numbers of genes:
+
+- Cytoskeletal regions: GOCC_MICROTUBULE_CYTOSKELETON, GOCC_MICROTUBULE_ORGANIZING_CENTER, GOCC_ACTIN_CYTOSKELETON, GOCC_ACTOMYOSIN, GOCC_CORTICAL_CYTOSKELETON, GOCC_CYTOPLASMIC_MICROTUBULE, GOCC_KINETOCHORE_MICROTUBULE, GOCC_SPINDLE, GOCC_MITOTIC_SPINDLE, GOCC_SPINDLE_MICROTUBULE, GOCC_SUPRAMOLECULAR_POLYMER, GOCC_POLYMERIC_CYTOSKELETAL_FIBER, as well as specialised protrusive structures (GOCC_FILOPODIUM, GOCC_LAMELLIPODIUM, GOCC_CELL_LEADING_EDGE, GOCC_CELL_PROJECTION_MEMBRANE, GOCC_ACTIN_BASED_CELL_PROJECTION, GOCC_CLUSTER_OF_ACTIN_BASED_CELL_PROJECTIONS). These annotations indicate that some top stiffness‑correlated genes were associated with cytoskeletal architectures and cell projections.
+
+- Chromatin and nuclear complexes: GOCC_CHROMATIN, GOCC_CHROMOSOMAL_REGION, GOCC_CHROMOSOME_CENTROMERIC_REGION, GOCC_CONDENSED_CHROMOSOME, GOCC_CONDENSED_CHROMOSOME_CENTROMERIC_REGION, GOCC_NUCLEAR_PROTEIN_CONTAINING_COMPLEX, GOCC_RNA_POLYMERASE_II_TRANSCRIPTION_REGULATOR_COMPLEX, GOCC_TRANSCRIPTION_REGULATOR_COMPLEX, GOCC_PROTEIN_DNA_COMPLEX, and histone‑modifying complexes (GOCC_ATAC_COMPLEX, GOCC_HISTONE_ACETYLTRANSFERASE_COMPLEX, GOCC_HISTONE_METHYLTRANSFERASE_COMPLEX, GOCC_MLL3_4_COMPLEX, GOCC_METHYLTRANSFERASE_COMPLEX). These were less frequent per term (usually one or two genes each) but show that some stiffness‑correlated genes were annotated to nuclear and chromatin‑associated complexes.
+
+There were also annotations to extracellular and matrix‑related structures for individual genes, such as GOCC_INTERSTITIAL_MATRIX, GOCC_SOLID_PHASE_OF_INTERSTITIAL_MATRIX, GOCC_EXTERNAL_ENCAPSULATING_STRUCTURE, GOCC_COLLAGEN_TRIMER, COMPLEX_OF_COLLAGEN_TRIMERS, and NETWORK_FORMING_COLLAGEN_TRIMER.
+
+Overall, within this top set of 50 genes (selected purely by absolute correlation with square‑root‑transformed stiffness), the descriptive GOCC profile was dominated by:
+
+- Plasma membrane‑related regions and membrane protein complexes.
+- Golgi, vesicular, and endocytic/secretory compartments.
+- Neuronal projection and synapse‑associated structures.
+- A variety of cytoskeletal, nuclear, mitochondrial, and extracellular/matrix‑related components, each represented by smaller numbers of genes per term.
+
+These observations are purely descriptive of annotation frequencies and do not indicate that any particular GO term was enriched relative to a background, nor that these structures have a causal role in tumour stiffness.
+
+Limitations
+
+- The analysis is based only on the 50 genes with the largest absolute Pearson correlations with square‑root‑transformed tumour stiffness. Genes with more modest correlations were not examined and may carry additional or different GO annotations.
+- The query did not return the actual correlation coefficients or p‑values; therefore, the strength and statistical significance of the stiffness–gene associations cannot be evaluated here.
+- No multiple‑testing correction or formal GO enrichment analysis was performed or reported. The counts reflect how many of the 50 selected genes carry each GO term, not whether these terms are over‑represented compared with all measured genes.
+- GO terms with a count of 1 or 2 may still be biologically relevant, but their low frequency within this restricted gene set makes interpretation uncertain from these data alone.
+- The results are limited to GO Cellular Component annotations recorded in the graph; incomplete or missing annotations could influence which terms appear most frequent.
+- The metric used is square‑root‑transformed tumour stiffness. These gene–metric associations cannot be directly interpreted as associations with raw stiffness in kPa or with other metrics such as the matrix index.
+- No information was provided on sample size, tumour cohort, or measurement platforms, which constrains assessment of robustness and generalisability.",True,
+Q12,Which extracellular matrix genes correlate most strongly with tumour stiffness?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE g.is_ecm = true AND r.pearson_r IS NOT NULL
+RETURN g.name AS Gene,
+       r.pearson_r AS Correlation,
+       r.p_value AS P_Value
+ORDER BY abs(r.pearson_r) DESC
+LIMIT 20","Direct answer
+
+Among the extracellular matrix (ECM) genes in the graph, the strongest returned correlations with the square‑root–transformed tumour stiffness (sqrt_stiffness_kpa) were:
+
+- Positively correlated (higher expression associated with higher sqrt_stiffness_kpa):
+  - CLEC18B (r = 0.8500, nominal p = 1.44×10⁻⁹)
+  - MMP11 (r = 0.8483, nominal p = 1.68×10⁻⁹)
+  - COL10A1 (r = 0.8073, nominal p = 4.07×10⁻⁸)
+  - COMP (r = 0.7727, nominal p = 3.51×10⁻⁷)
+  - CLEC18A (r = 0.7668, nominal p = 4.90×10⁻⁷)
+  - INHBA (r = 0.7604, nominal p = 6.91×10⁻⁷)
+  - HAPLN1 (r = 0.7562, nominal p = 8.66×10⁻⁷)
+  - SDC1 (r = 0.7491, nominal p = 1.25×10⁻⁶)
+  - LOXL1 (r = 0.7488, nominal p = 1.27×10⁻⁶)
+  - CLEC18C (r = 0.7474, nominal p = 1.36×10⁻⁶)
+  - MMP13 (r = 0.7462, nominal p = 1.44×10⁻⁶)
+  - PODNL1 (r = 0.7453, nominal p = 1.51×10⁻⁶)
+  - COL11A1 (r = 0.7450, nominal p = 1.53×10⁻⁶)
+
+- Negatively correlated (higher expression associated with lower sqrt_stiffness_kpa):
+  - NTN4 (r = −0.7934, nominal p = 1.02×10⁻⁷)
+  - RELN (r = −0.7888, nominal p = 1.35×10⁻⁷)
+  - KITLG (r = −0.7526, nominal p = 1.04×10⁻⁶)
+  - RSPO3 (r = −0.7503, nominal p = 1.17×10⁻⁶)
+  - EMCN (r = −0.7481, nominal p = 1.31×10⁻⁶)
+  - PARM1 (r = −0.7421, nominal p = 1.77×10⁻⁶)
+  - MMRN2 (r = −0.7404, nominal p = 1.92×10⁻⁶)
+
+Within this top‑20 set (ranked by absolute correlation), CLEC18B and MMP11 showed the highest positive correlations and NTN4 and RELN showed the highest negative correlations with sqrt_stiffness_kpa.
+
+Interpretation
+
+The descriptive results indicate that multiple ECM‑annotated genes in the graph were strongly associated (|r| ≈ 0.74–0.85) with the square‑root–transformed tumour stiffness metric.
+
+Among the positively correlated genes, CLEC18B, MMP11 and COL10A1 had the largest correlation coefficients (r ≥ 0.80), suggesting that, in the available dataset, tumours with higher expression of these genes tended to have higher returned sqrt_stiffness_kpa values. Several other ECM genes (COMP, CLEC18A, INHBA, HAPLN1, SDC1, LOXL1, CLEC18C, MMP13, PODNL1, COL11A1) also showed relatively strong positive correlations (r ≈ 0.74–0.77) with the same metric.
+
+Conversely, NTN4 and RELN showed the strongest negative correlations, with r around −0.79, followed by KITLG, RSPO3, EMCN, PARM1 and MMRN2 (r ≈ −0.74 to −0.75). This pattern suggests that, in the returned data, higher expression of these genes tended to be observed in tumours with lower sqrt_stiffness_kpa values.
+
+All reported correlations had small nominal p‑values (on the order of 10⁻⁶ to 10⁻⁹), which, at the single‑gene level, are consistent with strong associations under standard correlation tests. However, these p‑values are nominal and do not account for multiple testing across all genes in the graph. The ordering by absolute correlation ensures that these 20 genes represent the strongest ECM‑labelled associations with sqrt_stiffness_kpa available in the knowledge graph, but does not establish any causal relationship between gene expression and tumour stiffness.
+
+Limitations
+
+- The metric used is the square‑root‑transformed tumour stiffness (sqrt_stiffness_kpa), not raw stiffness in kPa; correlations therefore describe associations with the transformed metric rather than with untransformed stiffness.
+- Only genes annotated as ECM (g.is_ecm = true) and present in the graph with a non‑null Pearson correlation were considered. Other genes may also correlate with tumour stiffness but are not represented here.
+- The list is truncated to the top 20 genes by absolute correlation, so weaker or moderate associations are not shown.
+- Sample size, data completeness and potential imbalances between tumours are not provided, so robustness and generalisability of the correlations cannot be assessed.
+- The reported p‑values are nominal and no multiple‑testing correction is shown; conclusions about statistical significance at the genome‑wide or ECM‑wide level should therefore be made with caution.
+- The analysis is purely correlative. The data do not allow inference about causation or underlying biological mechanisms linking these genes to tumour stiffness.",True,
+Q13,Which matrisome divisions and categories are most represented amongst stiffness-associated genes?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric {name: ""sqrt_stiffness_kpa""})
+WHERE r.pearson_r IS NOT NULL
+WITH g.matrisome_division AS Matrisome_Division,
+     g.matrisome_category AS Matrisome_Category,
+     count(DISTINCT g) AS Gene_Count
+WHERE Matrisome_Division IS NOT NULL OR Matrisome_Category IS NOT NULL
+RETURN Matrisome_Division,
+       Matrisome_Category,
+       Gene_Count
+ORDER BY Gene_Count DESC","Direct answer
+
+Among genes correlated with the square-root-transformed tumour stiffness metric, the largest group was annotated as Non-ECM in the Non-ECM matrisome division (1051 genes). Within the matrisome, the most represented division was the Core matrisome, particularly the ECM Glycoproteins category (23 genes), followed by Collagens (5 genes) and Proteoglycans (5 genes). Among Matrisome-associated genes, the most represented categories were ECM-affiliated Proteins (11 genes), ECM Regulators (11 genes), and Secreted Factors (10 genes).
+
+Interpretation
+
+The descriptive results suggest that, although most stiffness-associated genes were annotated as Non-ECM (1051 genes), there was also a non-negligible representation of genes within recognised matrisome divisions and categories.
+
+Within the Core matrisome division, ECM Glycoproteins accounted for the largest number of stiffness-correlated genes (23), with smaller but equal counts for Collagens and Proteoglycans (5 genes each). This indicates that, among canonical extracellular matrix components captured in this graph, ECM Glycoproteins were the most frequently associated (in terms of gene count) with the square-root-transformed stiffness metric.
+
+Within the Matrisome-associated division, ECM-affiliated Proteins and ECM Regulators each had 11 genes associated with stiffness, and Secreted Factors had 10. This suggests that multiple matrisome-associated categories contributed comparable numbers of stiffness-correlated genes, without a single clearly dominant category at the gene-count level.
+
+Overall, the distribution indicates that stiffness-associated genes are numerically dominated by Non-ECM genes in this dataset, with ECM Glycoproteins being the most represented specific matrisome category, and several Matrisome-associated categories contributing similar numbers of genes.
+
+Limitations
+
+- The query counts genes with any non-null Pearson correlation with the square-root-transformed stiffness metric; the strength, direction (positive or negative), and statistical significance (p-values) of these correlations were not returned, so one cannot assess which associations were stronger or nominally significant.
+- Multiple-testing correction was not addressed in the returned data, so no statements about statistical significance across the gene set can be made.
+- Only gene counts per division/category were considered; differences in the total number of genes annotated to each matrisome category in the underlying dataset are unknown, so relative enrichment cannot be inferred from these counts alone.
+- The analysis is restricted to genes for which matrisome annotations were available; genes lacking such annotations are not represented in the table.
+- The metric used is square-root-transformed stiffness rather than raw stiffness or the matrix index; these results therefore pertain specifically to this transformed metric and cannot be directly generalised to other stiffness-related measures.",True,
+Q14,Which ECM proteins correlate most strongly with the matrix index?,"MATCH (p:Protein)-[r:CORRELATED_WITH]->(m:Metric)
+WHERE m.name = ""matrix_index""
+  AND p.is_ecm = true
+  AND r.pearson_r IS NOT NULL
+WITH p, r, abs(r.pearson_r) AS abs_corr
+ORDER BY abs_corr DESC
+LIMIT 20
+RETURN
+  p.symbol AS Protein,
+  p.protein_name AS Protein_Name,
+  p.matrisome_division AS Matrisome_Division,
+  p.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation","Direct answer
+
+Among the ECM proteins in the knowledge graph, the strongest returned correlations (by absolute Pearson r) with the matrix index were:
+
+- SERPINH1 (Serpin H1; ECM Regulators, Matrisome-associated): r = 0.8851  
+- VCAN (Versican; Proteoglycans, Core matrisome): r = 0.8513  
+- FN1 (Fibronectin; ECM Glycoproteins, Core matrisome): r = 0.7963  
+- PLOD1 (Procollagen-lysine,2-oxoglutarate 5-dioxygenase 1; ECM Regulators, Matrisome-associated): r = 0.7947  
+- S100A11 (Protein S100-A11; Secreted Factors, Matrisome-associated): r = 0.7749  
+
+These were followed by several additional ECM proteins with relatively high positive correlations, including PCOLCE, COMP, FBLN1, LGALS3, SFRP4, ANXA6, ANXA4, AEBP1, MXRA5, CTSB, S100A1, THBS4 and PLG (all r ≈ 0.65–0.75). Two proteins showed strong negative correlations: LAMC1 (r = −0.6529) and COL6A3 (r = −0.6464).
+
+Interpretation
+
+The descriptive results suggest that, within this dataset, higher matrix index values were most strongly associated with higher levels of SERPINH1, VCAN and FN1, with Pearson correlation coefficients above 0.79. These three proteins span different matrisome divisions and categories (ECM Regulators/Matrisome-associated for SERPINH1, Proteoglycans/Core matrisome for VCAN, and ECM Glycoproteins/Core matrisome for FN1), indicating that both core matrisome components and matrisome-associated regulators were closely aligned with the matrix index.
+
+Several other core matrisome ECM glycoproteins (e.g. PCOLCE, COMP, FBLN1, AEBP1, MXRA5, THBS4) also showed relatively strong positive correlations (r ≈ 0.67–0.75), as did multiple matrisome-associated regulators and secreted factors (e.g. PLOD1, S100A11, LGALS3, SFRP4, CTSB, S100A1, PLG). This pattern indicates that, in the returned data, the matrix index was positively related to a broad spectrum of ECM glycoproteins, proteoglycans, and ECM regulators, as well as some ECM-affiliated and secreted matrisome-associated proteins.
+
+By contrast, LAMC1 (ECM glycoprotein, Core matrisome) and COL6A3 (Collagen, Core matrisome) had strong negative correlations with the matrix index (r ≈ −0.65), suggesting that higher matrix index values were associated with lower levels of these particular core matrisome components in this dataset.
+
+These observations are correlational and descriptive: they indicate patterns of co-variation between ECM protein abundance and the matrix index as represented in the graph, rather than any causal relationships.
+
+Limitations
+
+- No p-values, confidence intervals, or sample sizes were returned, so the statistical significance and robustness of these correlations cannot be assessed from the available data.  
+- Multiple-testing correction is not addressed; given that many proteins are likely correlated with the matrix index in the full dataset, the reported nominal correlations should be interpreted cautiously.  
+- Only the top 20 ECM proteins by absolute correlation were returned; other ECM proteins may also be associated with the matrix index but are not visible here.  
+- The matrix index is a specific metric distinct from raw tumour stiffness or its square-root transformation; these correlations should not be interpreted as direct correlations with raw mechanical stiffness.  
+- The results do not provide information on biological mechanisms, functional consequences, or any causal influence of these proteins on the matrix index.",True,
+Q15,Which stiffness-associated genes belong to the Core Matrisome?,"MATCH (g:Gene)-[r:CORRELATED_WITH]->(m:Metric)
+WHERE m.name = ""sqrt_stiffness_kpa""
+  AND g.matrisome_division = ""Core matrisome""
+  AND r.pearson_r IS NOT NULL
+RETURN DISTINCT
+  g.name AS Gene,
+  g.hgnc_symbol AS HGNC_Symbol,
+  g.matrisome_division AS Matrisome_Division,
+  g.matrisome_category AS Matrisome_Category,
+  r.pearson_r AS Correlation,
+  r.p_value AS P_Value
+ORDER BY abs(r.pearson_r) DESC, g.name ASC","Direct answer
+
+Within the Core Matrisome, the following genes were returned as correlated with square‑root‑transformed tumour stiffness (sqrt_stiffness_kpa):
+
+- Collagens: COL10A1, COL11A1, COL22A1, COL8A2, COL9A2  
+- Proteoglycans: HAPLN1, PODNL1, EPYC, BGN, SPOCK3  
+- ECM Glycoproteins: NTN4, RELN, COMP, RSPO3, MMRN2, MFAP2, CRIM1, BMPER, MMRN1, TNXB, ABI3BP, FN1, LAMB3, EMID1, SPON1, CTHRC1, RSPO4, MATN3, FBN3, AEBP1, FNDC1, THBS2, LAMC2  
+
+Among these, the strongest positive correlations with sqrt_stiffness_kpa (highest Pearson r) were observed for COL10A1 (r = 0.8073), COMP (r = 0.7727), HAPLN1 (r = 0.7562), PODNL1 (r = 0.7453), and COL11A1 (r = 0.7450).  
+The strongest negative correlations were observed for NTN4 (r = −0.7934), RELN (r = −0.7888), RSPO3 (r = −0.7503), MMRN2 (r = −0.7404), and CRIM1 (r = −0.7380).
+
+All reported correlations have associated nominal p‑values ranging from 4.07×10⁻⁸ to 3.56×10⁻⁴.
+
+Interpretation
+
+These results indicate that multiple Core Matrisome genes showed either positive or negative Pearson correlations with the matrix‑related metric sqrt_stiffness_kpa in the graph data.
+
+Descriptively, several collagen genes (COL10A1, COL11A1, COL22A1, COL8A2, COL9A2) and several proteoglycan genes (HAPLN1, PODNL1, EPYC, BGN, SPOCK3) had positive correlation coefficients, suggesting that higher expression of these genes was associated with higher values of the square‑root‑transformed stiffness measure in the returned data. Among ECM glycoproteins, some (e.g. COMP, FN1, LAMB3, THBS2, LAMC2, CTHRC1) also showed positive correlations, while others (e.g. NTN4, RELN, RSPO3, MMRN2, CRIM1, BMPER, MMRN1, TNXB, ABI3BP) showed negative correlations, indicating that they were associated with lower sqrt_stiffness_kpa in this dataset.
+
+The nominal p‑values for all listed correlations are relatively small within this query output. However, only nominal p‑values are provided; therefore, while the descriptive pattern suggests that a subset of Core Matrisome collagens, proteoglycans and ECM glycoproteins is associated with the stiffness‑related metric, proper multiple‑testing correction across all genes assessed would be required before drawing inferential conclusions.
+
+It is also important to emphasise that these are correlations with the square‑root‑transformed stiffness metric and not with raw tumour stiffness in kPa, and the query does not provide direct comparisons across different matrisome categories beyond the ordering by absolute correlation magnitude.
+
+Limitations
+
+- The analysis is restricted to genes annotated as “Core matrisome” in the graph and correlated with sqrt_stiffness_kpa; genes without recorded correlations or not meeting query criteria are not represented.  
+- Only Pearson correlation coefficients and nominal p‑values are supplied; adjusted p‑values and the total number of tests are not provided, so statistical significance under multiple‑testing correction cannot be assessed.  
+- Sample size, variability, and group composition underlying these correlations are not reported, limiting assessment of robustness and potential confounding.  
+- The metric used is square‑root‑transformed stiffness (sqrt_stiffness_kpa); the results cannot be directly interpreted as correlations with raw stiffness values.  
+- The graph results are purely correlational; no causal relationships between gene expression and stiffness can be inferred from these data.",True,
+Q16,Which drugs were administered to relapse patients?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[:RECEIVED_DRUG]->(d:Drug)
+RETURN DISTINCT d.name AS Drug","Direct answer
+
+The returned data indicate that relapse patients received the following drugs (or drug regimens):
+
+- CarboTaxel  
+- CarboTaxelBev  
+- Carbo  
+
+Interpretation
+
+Based on the query constraint `toString(o.event) = ""1""`, these drugs were associated with tumour samples from patients who experienced a relapse event. The patterns in the returned names suggest:
+
+- “Carbo” was administered as a single agent regimen.  
+- “CarboTaxel” was administered as a combination regimen containing carboplatin and a taxane (e.g. paclitaxel or docetaxel), as represented by this combined label.  
+- “CarboTaxelBev” was administered as a regimen that included the components represented by “CarboTaxel” plus an additional agent abbreviated as “Bev”.
+
+Thus, within the graph data, relapse patients were recorded as having received carboplatin-only, a carboplatin–taxane combination, or a carboplatin–taxane–“Bev” combination.
+
+Limitations
+
+- The query returns only distinct drug names and does not provide counts, timing, dosage, sequence of lines of therapy, or whether these were given pre- or post-relapse.
+- The biological identities of “Taxel” and “Bev” are not defined in the returned data; any interpretation of these abbreviations beyond their string labels would require external information.
+- The query does not include non-relapse patients, so it is not possible from this output to compare drug usage between relapse and non-relapse groups.
+- The presence of a drug name indicates that it was recorded as administered but does not quantify treatment intensity, duration, or adherence.
+- No outcome metrics (e.g. survival, response) linked to specific drug regimens are returned, so no conclusions can be drawn about the effectiveness of these treatments in relapse patients.",True,
+Q17,Which drugs were administered to relapse-free patients?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""0""
+MATCH (t)-[:RECEIVED_DRUG]->(d:Drug)
+RETURN DISTINCT d.name AS Drug_Name
+ORDER BY Drug_Name ASC","Direct answer
+
+The Neo4j query identified two distinct drug regimens that were administered to relapse-free patients (`event = ""0""`):
+
+- Carbo  
+- CarboTaxel
+
+Interpretation
+
+Within the available data, relapse-free tumour samples were linked via `RECEIVED_DRUG` relationships to two drug entries. One was labelled “Carbo” and the other “CarboTaxel”. This indicates that, among patients annotated as relapse-free in the graph, some received a treatment recorded as Carbo and others received a treatment recorded as CarboTaxel.
+
+The descriptive results therefore suggest that both of these recorded regimens were present in the subset of patients who had no recorded relapse event. The query used `DISTINCT`, so it reports the unique drug names observed in this relapse-free group, rather than their frequencies or patterns of combination.
+
+Limitations
+
+- The results do not provide the number of patients or tumour samples that received each drug, so relative usage within relapse-free patients cannot be assessed.
+- The query only reports drug names; it does not include dose, duration, timing, or combination structure beyond the name string itself.
+- The analysis is purely descriptive: no outcome comparison is made to patients who relapsed, and no statistical measures (e.g. hazard ratios, p-values) are returned.
+- Other drugs may have been administered to relapse-free patients but might not be captured if they were not recorded in the graph or not linked with `RECEIVED_DRUG`.
+- The meaning of the labels “Carbo” and “CarboTaxel” is taken directly from the database and is not further defined or validated within the returned results.",True,
+Q18,Which treatment statuses occur in relapse samples?,"MATCH (t:TumourSample)-[:HAS_TREATMENT_STATUS]->(s:TreatmentStatus)
+MATCH (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT s.name AS Treatment_Status","Direct answer
+
+Among tumour samples classified as relapse (event = 1), two treatment statuses were returned: **“pre”** and **“post”**.
+
+Interpretation
+
+The descriptive results indicate that relapse-associated tumour samples in the graph include specimens taken both **before treatment (“pre”)** and **after treatment (“post”)**. This suggests that, within the available data, relapse events were linked to tumours that had been sampled at different points relative to treatment. The presence of both categories implies that relapse in this cohort was not restricted to a single treatment status category as encoded in the graph.
+
+Limitations
+
+- The query only returns the **distinct treatment status labels**, without counts or proportions, so the relative frequency of “pre” versus “post” among relapse samples cannot be assessed.
+- No information is provided on the **types, durations or intensities of treatment**, nor on any clinical context that might differentiate “pre” from “post”.
+- The results are limited to samples where both a **treatment status** and a **clinical outcome event = 1** (relapse) were recorded; relapse samples lacking either annotation would not appear.
+- Statistical associations between treatment status and relapse cannot be evaluated from these results alone, as no sample-level counts or p-values are reported.",True,
+Q19,How many neoadjuvant chemotherapy cycles were received by relapsed patients?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+RETURN DISTINCT t.nact_cycles AS Neoadjuvant_Chemo_Cycles, count(DISTINCT t) AS Relapsed_Patient_Count
+ORDER BY Neoadjuvant_Chemo_Cycles ASC","Direct answer
+
+Among patients annotated as relapsed (o.event = ""1""):
+
+- 6 patients had 3 neoadjuvant chemotherapy cycles.  
+- 1 patient had 4 neoadjuvant chemotherapy cycles.  
+- 1 patient had 6 neoadjuvant chemotherapy cycles.  
+- 5 relapsed patients had missing or non-numeric values for the number of neoadjuvant chemotherapy cycles (NaN).
+
+Interpretation
+
+Within the available data, most relapsed patients with recorded values received 3 neoadjuvant chemotherapy cycles (6 out of 8 patients with non-missing values). A smaller number of relapsed patients had 4 or 6 documented cycles (one patient each). The descriptive results therefore suggest that, in this dataset, relapsed patients most commonly had 3 neoadjuvant cycles recorded.
+
+However, a substantial fraction of relapsed patients (5 individuals) had no usable value for neoadjuvant chemotherapy cycles (NaN), indicating incomplete documentation or unavailable data in the graph for this variable.
+
+Limitations
+
+- The number of neoadjuvant chemotherapy cycles is missing or non-numeric for 5 relapsed patients, so the distribution is incomplete and may not represent the full relapsed cohort.
+- The query and results do not provide the total number of relapsed patients, so the proportion with each cycle count in the entire relapsed group cannot be precisely determined beyond the counts shown.
+- The data are purely descriptive; no statistical tests, p‑values, or effect estimates are provided, so no conclusions about associations between cycle number and relapse risk or timing can be drawn from these results alone.",True,
+Q20,Do tumour samples associated with different drug regimens exhibit differences in tumour stiffness?,"MATCH (t:TumourSample)-[:RECEIVED_DRUG]->(d:Drug),
+      (t)-[:HAS_STIFFNESS_MEASUREMENT]->(ts:TissueStiffnessMeasurement),
+      (ts)-[:MEASURES]->(m:Metric {name: ""stiffness_kpa""})
+RETURN d.name AS Drug,
+       count(DISTINCT t) AS TumourSample_Count,
+       avg(ts.value) AS Avg_Stiffness_kPa,
+       min(ts.value) AS Min_Stiffness_kPa,
+       max(ts.value) AS Max_Stiffness_kPa
+ORDER BY Avg_Stiffness_kPa DESC","Direct answer
+
+Across the returned tumour samples, the average raw tumour stiffness in kPa differed between drug regimen groups. The single sample associated with CarboTaxelBev had the highest returned mean stiffness (61.90 kPa). Samples associated with CarboTaxel had an intermediate average stiffness (mean 5.99 kPa, range 0.40–33.13 kPa, n = 14), and those associated with Carbo had the lowest average stiffness (mean 1.97 kPa, range 1.28–2.60 kPa, n = 3).
+
+Interpretation
+
+Based on these descriptive results, tumour samples linked to different drug regimens were associated with different returned distributions of raw stiffness values:
+
+- CarboTaxelBev: The single tumour sample in this group had a stiffness of 61.90 kPa, which was higher than the maximum reported stiffness in the CarboTaxel (33.13 kPa) and Carbo (2.60 kPa) groups. Because there is only one sample, this value reflects that single measurement rather than a distribution.
+
+- CarboTaxel: With 14 tumour samples, this group had an average stiffness of 5.99 kPa. The minimum and maximum values (0.40 and 33.13 kPa) suggest substantial variability in stiffness within this regimen group.
+
+- Carbo: The 3 tumour samples associated with Carbo had a lower mean stiffness of 1.97 kPa, with a relatively narrow range (1.28–2.60 kPa) compared with CarboTaxel.
+
+Descriptively, the ordering of the returned mean stiffness values was:
+CarboTaxelBev (61.90 kPa) > CarboTaxel (5.99 kPa) > Carbo (1.97 kPa).
+
+These findings suggest that, in this dataset, tumour samples associated with different drug regimens were linked to differing average stiffness measurements and ranges. However, this is purely descriptive; the query did not return any formal statistical comparisons between regimens.
+
+Limitations
+
+- Small and unequal group sizes: CarboTaxelBev and Carbo groups have very few samples (n = 1 and n = 3), while CarboTaxel has 14 samples. This strongly limits the reliability and generalisability of any comparison between regimens.
+
+- No statistical testing: The query returned only summary statistics (means, minima, maxima, counts). No variability measures (e.g. standard deviation) or p-values were provided, so statistical significance of differences between regimens cannot be assessed.
+
+- Single-sample group: The CarboTaxelBev “average” is a single observation and does not represent a distribution. It cannot be robustly compared with the other groups.
+
+- No adjustment for confounders: The results do not include information on other tumour or patient characteristics (e.g. stage, site, other treatments, measurement conditions) that could also be associated with stiffness. Thus, it is not possible to attribute observed differences to the drug regimens.
+
+- Limited regimen coverage: Only three specific drug regimen labels (CarboTaxelBev, CarboTaxel, Carbo) were returned. The absence of other regimens may reflect missing or unqueried data rather than true absence.
+
+Given these limitations, the results should be interpreted as preliminary descriptive differences in measured tumour stiffness between the returned regimen-associated groups, rather than as evidence of a robust or causal relationship.",True,
+Q21,Which cytokines are most abundant in relapse tumours?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[r:HAS_CYTOKINE]->(c:Cytokine)
+RETURN c.name AS Cytokine,
+       avg(r.abundance) AS Avg_Abundance
+ORDER BY Avg_Abundance DESC
+LIMIT 20","Direct answer
+
+Within the relapse tumour samples returned by the query, IL16 had the highest reported mean cytokine abundance (Avg_Abundance ≈ 8967.15). The next most abundant cytokines, in descending order of reported mean abundance, were IL6 (≈ 191.69), VEGFA (≈ 108.26), IL1A (≈ 93.36), and CXCL10 (≈ 72.91). The remaining cytokines in the top 20 were IL8, CCL2, CCL4, CCL22, CCL26, IL15, CCL3, IL1B, IL12B, CCL11, IL13, CCL17, IL7, CCL13, and IL2, with progressively lower reported mean abundances.
+
+Interpretation
+
+The descriptive results suggest that, among the cytokines measured in relapse tumours (event = 1), IL16 was much more abundant on average than the other cytokines returned by this query, with a mean abundance approximately an order of magnitude higher than the next cytokine, IL6. IL6 and VEGFA also showed comparatively higher mean abundances than the remaining cytokines in the list.
+
+Because the query was restricted to relapse tumours and ranked cytokines by the average of the stored `r.abundance` values, these results describe which cytokines tended to have higher measured levels within this subset of tumours in the graph database. They do not by themselves indicate whether any of these cytokines were elevated or reduced relative to non‑relapse tumours or to any external reference, nor do they provide statistical tests of differences between cytokines.
+
+Limitations
+
+- The results are purely descriptive averages; no measures of variability (e.g. standard deviation, confidence intervals) or sample sizes per cytokine were returned, so the consistency of these abundance levels across relapse tumours cannot be assessed.
+- No p-values or other statistical metrics were provided, so the statistical significance of differences in mean abundance between cytokines cannot be evaluated from these data.
+- The query only included tumours annotated with event = ""1"" (relapse), and there is no comparator group (e.g. non-relapse tumours), so relative enrichment or depletion in relapse versus other clinical outcomes cannot be inferred.
+- The absolute scale and units of `r.abundance` were not specified, and comparability across different cytokines assumes that they were measured on a directly comparable scale; this cannot be verified from the returned data alone.
+- Only the top 20 cytokines by mean abundance in relapse tumours were returned; other cytokines may also be present but are not shown here, and their absence from the list does not imply biological absence.",True,
+Q22,Which leukocyte markers are most abundant in relapse tumours?,"MATCH (t:TumourSample)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome)
+WHERE toString(o.event) = ""1""
+MATCH (t)-[hl:HAS_LEUKOCYTE]->(l:LeukocyteMarker)
+RETURN l.name AS Leukocyte_Marker,
+       l.cell_type AS Cell_Type,
+       l.immune_compartment AS Immune_Compartment,
+       l.marker_role AS Marker_Role,
+       avg(hl.abundance) AS Avg_Abundance
+ORDER BY Avg_Abundance DESC
+LIMIT 20","Direct answer
+
+Within the relapse tumour samples returned by the query, the leukocyte markers with the highest mean abundances were:
+
+1. CD3 (Pan‑T cell marker; T cells, lymphoid compartment) – mean abundance ≈ 447.9  
+2. CD8 (Cytotoxic T cell marker; CD8⁺ T cells, lymphoid compartment) – mean abundance ≈ 307.2  
+3. CD45RO (Memory T cell marker; memory T cells, lymphoid compartment) – mean abundance ≈ 254.1  
+4. CD4 (Helper T cell marker; CD4⁺ T cells, lymphoid compartment) – mean abundance ≈ 145.9  
+5. CD68 (Macrophage marker; macrophages, myeloid compartment) – mean abundance ≈ 38.1  
+
+Interpretation
+
+Within the relapse tumours (those with a clinical event coded as “1”), the descriptive results suggest that:
+
+- Leukocyte markers associated with the lymphoid compartment, particularly T cell–related markers (CD3, CD8, CD45RO, CD4), had higher returned mean abundances than the myeloid marker CD68.
+- CD3 had the highest mean abundance among the analysed markers, indicating that markers associated with overall T cell presence were more abundant in these relapse samples than the more specific subsets and the macrophage marker.
+- Among T cell subsets, markers associated with cytotoxic T cells (CD8) and memory T cells (CD45RO) showed higher mean abundances than the helper T cell marker CD4 in this dataset.
+- The macrophage marker CD68 was present with a lower mean abundance than the T cell–associated markers, suggesting comparatively lower representation of this myeloid marker within the relapse tumours, based on the available data.
+
+These conclusions are descriptive and limited to the relative ordering of the returned average abundances within this specific relapse cohort and measurement framework.
+
+Limitations
+
+- The analysis is restricted to five leukocyte markers; other leukocyte markers may be present in the tumours but were not included or not returned by this query.
+- The abundances are reported on a single, unspecified measurement scale; it is not possible to compare these values to any other cell types or markers beyond those listed, nor to interpret them in absolute biological terms.
+- No information is provided on sample size, variability (e.g. standard deviations), or distribution of abundances across tumours, so inter‑sample heterogeneity cannot be assessed.
+- The query and results do not include p‑values or any statistical testing, so differences in mean abundance between markers cannot be evaluated for statistical significance.
+- Only relapse tumours (event = 1) were analysed; there is no direct comparison to primary or non‑relapse tumours, so it is not possible to determine whether these patterns are specific to relapse or reflect a more general pattern.
+- The presence or absence of other leukocyte populations or functional states cannot be inferred beyond the specific marker annotations (cell_type, immune_compartment, marker_role) that were explicitly returned.",True,
+Q23,Which cytokines are most abundant in high-stiffness tumours?,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+WHERE m.value > 5
+MATCH (t)-[r:HAS_CYTOKINE]->(c:Cytokine)
+RETURN c.name AS Cytokine,
+       avg(r.abundance) AS Avg_Abundance,
+       count(DISTINCT t.sample_id) AS Tumour_Count
+ORDER BY Avg_Abundance DESC
+LIMIT 20","Direct answer
+
+Among tumours with raw stiffness measurements greater than 5 kPa, IL16 had by far the highest returned mean cytokine abundance (average 9734.54 units across 4 tumours). The next most abundant cytokines, with much lower returned mean abundances, were VEGFA (243.14), IL8 (71.72), CXCL10 (68.57), IL6 (53.37), and CCL2 (53.30), each observed in 4 high-stiffness tumours.
+
+Interpretation
+
+Within the subset of high-stiffness tumours (m.value > 5 kPa), the descriptive results suggest that:
+
+- IL16 was much more abundant than any other cytokine returned by the query, with an average abundance ~40-fold higher than VEGFA, which was the second highest.
+- A group of cytokines including VEGFA, IL8, CXCL10, IL6, and CCL2 showed intermediate returned mean abundances (approximately 50–250 units).
+- Additional chemokines and interleukins (e.g. CCL4, CCL26, CCL22, CCL3, IL1A, IL12B, CCL11, IL15, IL1B, CCL17, IL13, CCL13, IL7, IL2) were also detected in all four high-stiffness tumours, but with lower average abundances than those listed above.
+
+These results are purely descriptive for high-stiffness tumours; they indicate which cytokines, among those measured, had the highest mean values in this group, with IL16 standing out as the most abundant in the dataset returned.
+
+Limitations
+
+- The query did not include low-stiffness tumours, so no direct comparison between high- and low-stiffness groups is possible; the data only describe relative abundances within high-stiffness tumours.
+- The sample size is small (4 tumours for all listed cytokines), limiting the robustness of any generalisation.
+- No measures of variability (e.g. standard deviation) or nominal p-values are provided, so statistical significance, dispersion, or consistency across tumours cannot be assessed.
+- The measurement scale for “abundance” is not specified, and different cytokines may not be directly comparable in absolute terms across assays.
+- Only the top 20 cytokines by mean abundance were returned; other cytokines may also be present in high-stiffness tumours but are not represented in this output.",True,
+Q24,Which leukocyte markers are most abundant in high-stiffness tumours?,"MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement)
+WHERE m.value > 5
+MATCH (t)-[hl:HAS_LEUKOCYTE]->(l:LeukocyteMarker)
+WITH l, avg(hl.abundance) AS avg_abundance
+RETURN l.name AS Leukocyte_Marker,
+       l.cell_type AS Cell_Type,
+       l.immune_compartment AS Immune_Compartment,
+       l.marker_role AS Marker_Role,
+       avg_abundance AS Avg_Abundance_High_Stiffness
+ORDER BY avg_abundance DESC
+LIMIT 20","Direct answer
+
+Among high-stiffness tumours (defined here as those with stiffness measurements > 5 kPa in the graph), the leukocyte markers with the highest returned mean abundances were:
+
+1. CD3 (Pan-T cell marker; T cells, lymphoid compartment), with an average abundance of 616.08.
+2. CD8 (Cytotoxic T cell marker; CD8pos T cells, lymphoid compartment), with an average abundance of 376.94.
+3. CD45RO (Memory T cell marker; memory T cells, lymphoid compartment), with an average abundance of 316.04.
+4. CD4 (Helper T cell marker; CD4pos T cells, lymphoid compartment), with an average abundance of 221.84.
+
+These four T cell–associated markers were the most abundant leukocyte markers returned in high-stiffness tumours in this query.
+
+Interpretation
+
+Within the subset of tumours with stiffness values above 5 kPa, the descriptive results suggest that lymphoid markers associated with T cells were relatively more abundant than other leukocyte markers captured by this query:
+
+- CD3, a pan-T cell marker, had the highest mean abundance, suggesting that overall T cell–associated signal was prominent in high-stiffness tumours.
+- CD8 showed a lower mean abundance than CD3 but was the second highest, suggesting that cytotoxic T cell–related signal was relatively common among leukocyte markers in these tumours.
+- CD45RO, associated with memory T cells, and CD4, associated with helper T cells, also showed notable mean abundances, though lower than CD3 and CD8.
+
+Taken together, the returned data indicate that, among the top leukocyte markers in high-stiffness tumours, the lymphoid compartment—specifically T cell–related markers spanning pan-T cells, cytotoxic T cells, memory T cells, and helper T cells—was prominent in terms of average abundance. This is a descriptive observation and does not, by itself, establish any causal relationship between tumour stiffness and T cell infiltration or composition.
+
+Limitations
+
+- The query only reports the top 20 markers by average abundance, but only 4 markers are shown in the returned results; other leukocyte markers may be present in the graph but are not visible here.
+- The absolute scale and units of “abundance” are not specified; therefore, these values can only be interpreted relatively within this marker set and not as absolute biological quantities.
+- The analysis is restricted to tumours with stiffness > 5, but the exact distribution of stiffness values within this group is not provided, and no comparison to low-stiffness tumours is included, so enrichment relative to other stiffness groups cannot be assessed.
+- No variability measures (e.g. standard deviation, confidence intervals) or p-values are provided, so statistical significance, inter-tumour heterogeneity, and robustness of these mean differences cannot be evaluated.
+- Only the markers explicitly returned (CD3, CD8, CD45RO, CD4) can be discussed; the absence of myeloid or other leukocyte markers in the table does not imply their biological absence, only that they were not among the highest average abundances or were not captured in the visible output.",True,
+Q25,"Which tumour samples simultaneously exhibit high stiffness, relapse and elevated cytokine abundance?","MATCH (t:TumourSample)-[:HAS_STIFFNESS_MEASUREMENT]->(m:TissueStiffnessMeasurement),
+      (t)-[:HAS_CLINICAL_OUTCOME]->(o:ClinicalOutcome),
+      (t)-[hc:HAS_CYTOKINE]->(c:Cytokine)
+WHERE m.value > 5
+  AND toString(o.event) = ""1""
+RETURN DISTINCT
+  t.sample_id AS Sample_ID,
+  m.value AS Stiffness_kPa,
+  c.name AS Cytokine,
+  hc.abundance AS Cytokine_Abundance
+ORDER BY t.sample_id ASC, Cytokine_Abundance DESC","Direct answer
+
+Within the graph data returned for tumours with stiffness > 5 kPa and a recorded relapse event (event = 1), four tumour samples met these criteria: G17, G75, G124 and G138. All four had measurable abundance for every queried cytokine.
+
+Among these, the samples with both higher stiffness and higher cytokine abundances (within this subset) were:
+
+- **G138**: highest stiffness (61.90 kPa) with relatively elevated abundances of IL16 (6308.14), VEGFA (498.86), CXCL10 (164.04), CCL4 (102.16), CCL3 (63.20) and IL6 (15.97), among others.
+- **G17**: intermediate stiffness (19.13 kPa) and very high IL16 abundance (13279.03), with additional elevation (relative to the other samples) of IL6 (73.98), VEGFA (30.17), CCL22 (29.74) and several other cytokines.
+- **G75**: intermediate stiffness (10.97 kPa) and high IL16 (14560.21), alongside relatively high CCL2 (124.60), IL6 (119.56), IL8 (58.23) and VEGFA (57.67).
+- **G124**: lower stiffness within this high-stiffness group (15.90 kPa) but still showed higher IL16 (4790.78) and VEGFA (385.87) compared with its other cytokines.
+
+Thus, all four returned samples simultaneously exhibited high stiffness (as defined by the query threshold > 5 kPa), relapse, and generally elevated cytokine abundance, with IL16 consistently the most abundant cytokine in each sample.
+
+Interpretation
+
+Within this high-stiffness, relapsed subset:
+
+- **IL16** was the most abundant cytokine in every sample, with abundances ranging from ~4,791 (G124) to ~14,560 (G75). This suggests that IL16 was consistently more abundant than the other measured cytokines in tumours that met the stiffness and relapse criteria.
+- **VEGFA** also showed comparatively higher abundances across samples, particularly in G138 (498.86) and G124 (385.87), indicating that VEGFA tended to be among the more abundant cytokines in these stiff, relapsed tumours.
+- Several **chemokines (e.g. CCL2, CCL3, CCL4, CCL11, CCL17, CCL22, CCL26, CXCL10)** and **interleukins (e.g. IL6, IL8, IL1A, IL1B, IL12B, IL13, IL15)** were present in all four samples, but their relative abundances varied between tumours. For example, G75 showed relatively high CCL2 (124.60) and IL6 (119.56), while G138 had higher CCL4 (102.16) and CCL3 (63.20).
+- The descriptive pattern suggests that, among tumours that had already been filtered for high stiffness and relapse, there was a broadly elevated and multi-cytokine inflammatory milieu, with IL16 and VEGFA standing out as consistently high-abundance species within each tumour’s cytokine profile.
+
+These findings are purely descriptive: they show that in this subset of tumours, high stiffness and relapse co-occurred with widespread cytokine detection, and that certain cytokines (notably IL16, and to a lesser extent VEGFA and selected chemokines) tended to have higher measured abundances than others within the same sample.
+
+Limitations
+
+- The query pre-selected only tumours with **stiffness > 5 kPa and relapse (event = 1)**. There is no information on tumours with lower stiffness or without relapse, so it is not possible to compare cytokine patterns between outcome groups or stiffness strata.
+- “High” cytokine abundance here is interpreted **relative within each sample** and within this returned group; no absolute biological thresholds or external reference ranges were provided.
+- The results cover only **four** tumour samples, and within each sample multiple cytokines; this small sample size limits any generalisation.
+- No statistical analyses (e.g. hypothesis tests, effect sizes, p-values) were returned, so no statements about statistical significance or predictive value can be made.
+- Cytokine measurements may not be directly comparable across different cytokines (potentially differing assay properties or scales), so comparisons are safest as within-cytokine across samples or within-sample ranking, rather than interpreting absolute differences between different cytokines.
+- The data do not include information on non-relapsing or less stiff tumours, other immune markers, or the matrix index, so relationships between cytokines, stiffness, and broader tumour features cannot be assessed beyond the descriptive patterns reported.",True,

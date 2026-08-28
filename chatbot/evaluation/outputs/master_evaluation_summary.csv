@@ -1,0 +1,14 @@
+Metric,Successful_or_Correct,Unsuccessful_or_Incorrect,Total,Percentage,Unit
+Cypher validation pass rate,25.0,0.0,25,100.0,%
+Pipeline execution success,25.0,0.0,25,100.0,%
+Schema accuracy,24.0,1.0,25,96.0,%
+Logical query accuracy,14.0,11.0,25,56.0,%
+Result equivalence accuracy,12.0,13.0,25,48.0,%
+Grounded answer accuracy,25.0,0.0,25,100.0,%
+Overall chatbot accuracy,13.0,12.0,25,52.0,%
+Generated/manual row-count agreement,18.0,7.0,25,72.0,%
+Mean runtime,,,25,16.55,seconds
+Median runtime,,,25,14.231,seconds
+Minimum runtime,,,25,6.267,seconds
+Maximum runtime,,,25,38.907,seconds
+Runtime standard deviation,,,25,8.713,seconds

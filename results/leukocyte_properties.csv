@@ -1,0 +1,8 @@
+name,cell_type
+CD3,T cells
+CD4,CD4pos T cells
+CD8,CD8pos T cells
+CD45RO,Memory T cells
+CD68,Macrophages
+FOXP3,Tregs
+Ki67,Proliferation

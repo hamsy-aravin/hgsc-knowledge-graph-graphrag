@@ -1,0 +1,30 @@
+name,full_name,category,immune_role
+IFNG,Interferon gamma,Interferon,Pro-inflammatory
+IL10,Interleukin 10,Interleukin,Anti-inflammatory
+IL12A,Interleukin 12 subunit alpha,Interleukin,T cell/NK cell activation
+IL13,Interleukin 13,Interleukin,Type 2 immune response
+IL1B,Interleukin 1 beta,Interleukin,Pro-inflammatory
+IL2,Interleukin 2,Interleukin,T cell growth
+IL4,Interleukin 4,Interleukin,Type 2 immune response
+IL6,Interleukin 6,Interleukin,Pro-inflammatory
+IL8,Interleukin 8,Chemokine,Neutrophil chemotaxis
+TNF,Tumour necrosis factor,TNF family,Pro-inflammatory
+CSF2,Colony stimulating factor 2,Growth factor,Myeloid cell growth
+IL12B,Interleukin 12 subunit beta,Interleukin,T cell/NK cell activation
+IL15,Interleukin 15,Interleukin,T cell/NK cell survival
+IL16,Interleukin 16,Interleukin,Lymphocyte chemoattraction
+IL17A,Interleukin 17A,Interleukin,Th17 inflammation
+IL1A,Interleukin 1 alpha,Interleukin,Pro-inflammatory
+IL5,Interleukin 5,Interleukin,Eosinophil activation
+IL7,Interleukin 7,Interleukin,Lymphocyte survival
+LTA,Lymphotoxin alpha,TNF family,Inflammation
+VEGFA,Vascular endothelial growth factor A,Growth factor,Angiogenesis
+CCL11,C-C motif chemokine ligand 11,Chemokine,Eosinophil chemotaxis
+CCL26,C-C motif chemokine ligand 26,Chemokine,Eosinophil chemotaxis
+CXCL10,C-X-C motif chemokine ligand 10,Chemokine,T cell chemoattraction
+CCL2,C-C motif chemokine ligand 2,Chemokine,Monocyte chemotaxis
+CCL13,C-C motif chemokine ligand 13,Chemokine,Monocyte chemotaxis
+CCL22,C-C motif chemokine ligand 22,Chemokine,Treg/Th2 chemoattraction
+CCL3,C-C motif chemokine ligand 3,Chemokine,Macrophage/monocyte chemotaxis
+CCL4,C-C motif chemokine ligand 4,Chemokine,Macrophage/monocyte chemotaxis
+CCL17,C-C motif chemokine ligand 17,Chemokine,T cell chemoattraction

@@ -1,0 +1,6 @@
+Category,Questions,Validation_Pass,Execution_Success,Schema_Correct,Logic_Correct,Overall_Correct,Overall_Accuracy_%,Mean_Runtime_s,Median_Runtime_s
+A,5,5,5,5,4,4,80.0,22.498,20.858
+B,5,5,5,5,3,2,40.0,13.763,14.745
+C,5,5,5,5,3,3,60.0,19.68,14.846
+D,5,5,5,5,4,4,80.0,9.032,8.688
+E,5,5,5,4,0,0,0.0,17.777,13.98
